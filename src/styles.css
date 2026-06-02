@@ -1,0 +1,513 @@
+:root {
+  color: #262321;
+  background: #f6f2ea;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 980px;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(245, 242, 234, 0.95), rgba(231, 237, 232, 0.9)),
+    #f6f2ea;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+.loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  color: #6d655b;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.sidebar {
+  background: #24211f;
+  color: #f8f2e8;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand h1,
+.topbar h2,
+.command-head h3 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.brand h1 {
+  font-size: 20px;
+}
+
+.brand p,
+.command-head p,
+.eyebrow {
+  margin: 2px 0 0;
+  color: #9f9485;
+  font-size: 13px;
+}
+
+.section-title {
+  color: #bdb2a2;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.account-list {
+  display: grid;
+  gap: 8px;
+}
+
+.account {
+  width: 100%;
+  min-height: 58px;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+}
+
+.account.active {
+  background: #e4f1dc;
+  color: #1f2c1c;
+}
+
+.account span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account strong {
+  font-size: 13px;
+}
+
+.new-account,
+.import-export,
+.toolbar,
+.search-box,
+.command-head,
+.command-input,
+.date-cell,
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.new-account {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.new-account input {
+  min-width: 0;
+  flex: 1;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding: 0 10px;
+}
+
+.new-account button,
+.import-export button,
+.danger.ghost {
+  height: 38px;
+  border-radius: 8px;
+  background: #4e7b45;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.danger.ghost {
+  width: 100%;
+  margin-top: 10px;
+  background: rgba(193, 78, 73, 0.18);
+  color: #ffd9d4;
+}
+
+.import-export {
+  gap: 10px;
+  margin-top: auto;
+}
+
+.import-export button {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.workspace {
+  min-width: 0;
+  padding: 26px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  color: #756d63;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.topbar h2 {
+  font-size: 34px;
+}
+
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.summary-strip div {
+  min-height: 70px;
+  border: 1px solid #ded7cc;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.58);
+  padding: 12px;
+}
+
+.summary-strip span {
+  display: block;
+  color: #71685e;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.summary-strip strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 20px;
+}
+
+.content-grid {
+  min-height: calc(100vh - 132px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 18px;
+}
+
+.ledger-panel,
+.command-panel {
+  min-width: 0;
+  border: 1px solid #ded7cc;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.ledger-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.toolbar {
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid #e4ded4;
+}
+
+.segmented {
+  display: inline-grid;
+  grid-auto-flow: column;
+  border: 1px solid #d3cabe;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmented button {
+  height: 36px;
+  min-width: 62px;
+  padding: 0 12px;
+  color: #4e463f;
+  background: #fffaf3;
+  border-right: 1px solid #d3cabe;
+}
+
+.segmented button:last-child {
+  border-right: 0;
+}
+
+.segmented .selected {
+  color: #fff;
+  background: #425e3b;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 180px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid #d3cabe;
+  background: #fffaf3;
+  padding: 0 10px;
+  gap: 8px;
+}
+
+.search-box input,
+.command-input input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #fffaf3;
+  color: #4e463f;
+  border: 1px solid #d3cabe;
+}
+
+.entry-form {
+  display: grid;
+  grid-template-columns: 100px minmax(160px, 1fr) 150px 130px minmax(120px, 1fr) 92px;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid #e4ded4;
+}
+
+.entry-form input {
+  height: 38px;
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid #d3cabe;
+  background: #fff;
+  padding: 0 10px;
+}
+
+.entry-form button {
+  height: 38px;
+  border-radius: 8px;
+  color: #fff;
+  background: #2f6d69;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.table-wrap {
+  overflow: auto;
+  flex: 1;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: left;
+  color: #71685e;
+  background: #f7f0e7;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 12px 14px;
+}
+
+td {
+  border-top: 1px solid #eee6dc;
+  padding: 12px 14px;
+  vertical-align: middle;
+}
+
+td strong {
+  display: block;
+}
+
+td small {
+  display: block;
+  margin-top: 3px;
+  color: #8d8377;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+}
+
+.date-cell {
+  gap: 6px;
+  color: #504942;
+}
+
+.amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.positive {
+  color: #24714d;
+}
+
+.negative {
+  color: #bd3f3a;
+}
+
+.actions {
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.actions button {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: #efe7dc;
+  color: #423b35;
+}
+
+.empty-state {
+  text-align: center;
+  color: #80766a;
+  padding: 44px;
+}
+
+.command-panel {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #1f211f;
+  color: #e8f1e5;
+  overflow: hidden;
+}
+
+.command-head {
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.command-head div {
+  flex: 1;
+}
+
+.command-head h3 {
+  font-size: 16px;
+}
+
+.command-head button {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e8f1e5;
+}
+
+.terminal-log {
+  overflow: auto;
+  padding: 14px 16px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.log-line {
+  color: #cfdcc9;
+  overflow-wrap: anywhere;
+}
+
+.log-line.input {
+  color: #7dd5cf;
+}
+
+.log-line.error {
+  color: #ffaaa2;
+}
+
+.command-input {
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.22);
+  font-family: "SFMono-Regular", Consolas, monospace;
+}
+
+.command-input span {
+  color: #7dd5cf;
+}
+
+.command-input input {
+  color: #fff;
+}
+
+.command-input input::placeholder {
+  color: #8b9a88;
+}
+
+@media (max-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .command-panel {
+    min-height: 360px;
+  }
+
+  .entry-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

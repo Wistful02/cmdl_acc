@@ -1,0 +1,52 @@
+{
+  "name": "cmdl-acc",
+  "version": "0.1.0",
+  "description": "Personal accounting app with a friendly command line UI.",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on tcp:5173 && electron .\"",
+    "build": "vite build",
+    "start": "electron .",
+    "package:mac": "npm run build && electron-builder --mac dir --config.mac.identity=null",
+    "release:mac:zip": "npm run package:mac && node scripts/makeMacZip.cjs",
+    "package:mac:dmg": "npm run build && electron-builder --mac --config.mac.identity=null",
+    "package:mac:signed": "npm run build && electron-builder --mac",
+    "lint": "eslint ."
+  },
+  "keywords": [
+    "accounting",
+    "electron",
+    "command-line"
+  ],
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vite": "^6.0.7"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "electron": "^42.3.0",
+    "electron-builder": "^26.8.1",
+    "eslint": "^9.17.0",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.cmdlacc.personal",
+    "productName": "CMDL Accounting",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/**"
+    ],
+    "mac": {
+      "category": "public.app-category.finance"
+    },
+    "afterPack": "scripts/afterPack.cjs"
+  }
+}
