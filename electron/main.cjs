@@ -52,6 +52,7 @@ function createWindow() {
     minWidth: 980,
     minHeight: 680,
     title: "CMDL Accounting",
+    icon: path.join(__dirname, "../build/icon.png"),
     backgroundColor: "#f6f2ea",
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),

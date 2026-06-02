@@ -1,6 +1,24 @@
 :root {
-  color: #262321;
-  background: #f6f2ea;
+  color: var(--text);
+  background: var(--page);
+  --page: #f6f2ea;
+  --page-soft: #fbf7ef;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-strong: #ffffff;
+  --text: #262321;
+  --muted: #71685e;
+  --faint: #8d8377;
+  --border: #ded7cc;
+  --border-soft: #eee6dc;
+  --sidebar: #24211f;
+  --sidebar-text: #f8f2e8;
+  --sidebar-soft: rgba(255, 255, 255, 0.1);
+  --accent: #2f6d69;
+  --accent-2: #425e3b;
+  --danger: #bd3f3a;
+  --positive: #24714d;
+  --terminal: #1f211f;
+  --terminal-text: #e8f1e5;
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
@@ -15,9 +33,7 @@ body {
   margin: 0;
   min-width: 980px;
   min-height: 100vh;
-  background:
-    linear-gradient(135deg, rgba(245, 242, 234, 0.95), rgba(231, 237, 232, 0.9)),
-    #f6f2ea;
+  background: var(--page);
 }
 
 button,
@@ -41,21 +57,112 @@ button {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--page) 92%, white), color-mix(in srgb, var(--page) 90%, #dce9df)),
+    var(--page);
+  color: var(--text);
+}
+
+.app-shell.dark {
+  --page: #151817;
+  --page-soft: #1d2220;
+  --panel: rgba(32, 37, 35, 0.86);
+  --panel-strong: #242a27;
+  --text: #eef2ec;
+  --muted: #a8b0a6;
+  --faint: #879085;
+  --border: #34403a;
+  --border-soft: #2b3530;
+  --sidebar: #0e1110;
+  --sidebar-text: #edf4ea;
+  --sidebar-soft: rgba(255, 255, 255, 0.08);
+  --accent: #56aaa4;
+  --accent-2: #6f9c5f;
+  --danger: #ff8076;
+  --positive: #71d198;
+  --terminal: #0f1211;
+  --terminal-text: #e4f2df;
+}
+
+.app-shell.sidebar-collapsed {
+  grid-template-columns: 76px minmax(0, 1fr);
 }
 
 .sidebar {
-  background: #24211f;
-  color: #f8f2e8;
+  background: var(--sidebar);
+  color: var(--sidebar-text);
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 26px;
 }
 
+.sidebar-collapsed .sidebar {
+  padding: 18px 12px;
+  align-items: center;
+}
+
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.sidebar-collapsed .brand {
+  width: 100%;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.app-icon-mini {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: #13201b;
+  background: linear-gradient(135deg, #a7df8b, #68c6be 56%, #f0cc75);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.sidebar-toggle {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--sidebar-soft);
+  color: inherit;
+}
+
+.sidebar-collapsed .sidebar-toggle {
+  margin-left: 0;
+}
+
+.sidebar-collapsed .sidebar-label,
+.sidebar-collapsed .account strong,
+.sidebar-collapsed .new-account {
+  display: none;
+}
+
+.sidebar-collapsed .settings-button {
+  width: 44px;
+  padding: 0;
+  font-size: 0;
+}
+
+.sidebar-collapsed .settings-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sidebar-collapsed .danger.ghost,
+.sidebar-collapsed .import-export {
+  display: none;
 }
 
 .brand h1,
@@ -110,6 +217,17 @@ button {
   color: #1f2c1c;
 }
 
+.sidebar-collapsed .account {
+  min-height: 44px;
+  align-items: center;
+  padding: 8px;
+}
+
+.sidebar-collapsed .account span {
+  max-width: 38px;
+  text-align: center;
+}
+
 .account span {
   max-width: 100%;
   overflow: hidden;
@@ -151,7 +269,8 @@ button {
 
 .new-account button,
 .import-export button,
-.danger.ghost {
+.danger.ghost,
+.settings-button {
   height: 38px;
   border-radius: 8px;
   background: #4e7b45;
@@ -168,6 +287,11 @@ button {
   margin-top: 10px;
   background: rgba(193, 78, 73, 0.18);
   color: #ffd9d4;
+}
+
+.settings-button {
+  width: 100%;
+  background: var(--sidebar-soft);
 }
 
 .import-export {
@@ -194,7 +318,7 @@ button {
 }
 
 .eyebrow {
-  color: #756d63;
+  color: var(--muted);
   text-transform: uppercase;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -212,15 +336,15 @@ button {
 
 .summary-strip div {
   min-height: 70px;
-  border: 1px solid #ded7cc;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.58);
+  background: var(--panel);
   padding: 12px;
 }
 
 .summary-strip span {
   display: block;
-  color: #71685e;
+  color: var(--muted);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -242,9 +366,9 @@ button {
 .ledger-panel,
 .command-panel {
   min-width: 0;
-  border: 1px solid #ded7cc;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.68);
+  background: var(--panel);
 }
 
 .ledger-panel {
@@ -256,13 +380,14 @@ button {
 .toolbar {
   gap: 12px;
   padding: 16px;
-  border-bottom: 1px solid #e4ded4;
+  border-bottom: 1px solid var(--border-soft);
+  flex-wrap: wrap;
 }
 
 .segmented {
   display: inline-grid;
   grid-auto-flow: column;
-  border: 1px solid #d3cabe;
+  border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -271,9 +396,9 @@ button {
   height: 36px;
   min-width: 62px;
   padding: 0 12px;
-  color: #4e463f;
-  background: #fffaf3;
-  border-right: 1px solid #d3cabe;
+  color: var(--text);
+  background: var(--page-soft);
+  border-right: 1px solid var(--border);
 }
 
 .segmented button:last-child {
@@ -282,7 +407,7 @@ button {
 
 .segmented .selected {
   color: #fff;
-  background: #425e3b;
+  background: var(--accent-2);
 }
 
 .search-box {
@@ -290,14 +415,15 @@ button {
   min-width: 180px;
   height: 38px;
   border-radius: 8px;
-  border: 1px solid #d3cabe;
-  background: #fffaf3;
+  border: 1px solid var(--border);
+  background: var(--page-soft);
   padding: 0 10px;
   gap: 8px;
 }
 
 .search-box input,
-.command-input input {
+.command-input input,
+.entry-modal-form input {
   min-width: 0;
   width: 100%;
   border: 0;
@@ -309,37 +435,31 @@ button {
   width: 38px;
   height: 38px;
   border-radius: 8px;
-  background: #fffaf3;
-  color: #4e463f;
-  border: 1px solid #d3cabe;
+  background: var(--page-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
 }
 
-.entry-form {
-  display: grid;
-  grid-template-columns: 100px minmax(160px, 1fr) 150px 130px minmax(120px, 1fr) 92px;
-  gap: 10px;
-  padding: 16px;
-  border-bottom: 1px solid #e4ded4;
-}
-
-.entry-form input {
-  height: 38px;
-  min-width: 0;
-  border-radius: 8px;
-  border: 1px solid #d3cabe;
-  background: #fff;
-  padding: 0 10px;
-}
-
-.entry-form button {
+.primary-action,
+.secondary-action {
   height: 38px;
   border-radius: 8px;
-  color: #fff;
-  background: #2f6d69;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
+  padding: 0 13px;
+}
+
+.primary-action {
+  color: #fff;
+  background: var(--accent);
+}
+
+.secondary-action {
+  color: var(--text);
+  background: var(--page-soft);
+  border: 1px solid var(--border);
 }
 
 .table-wrap {
@@ -358,8 +478,8 @@ th {
   top: 0;
   z-index: 1;
   text-align: left;
-  color: #71685e;
-  background: #f7f0e7;
+  color: var(--muted);
+  background: var(--page-soft);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -367,7 +487,7 @@ th {
 }
 
 td {
-  border-top: 1px solid #eee6dc;
+  border-top: 1px solid var(--border-soft);
   padding: 12px 14px;
   vertical-align: middle;
 }
@@ -379,14 +499,14 @@ td strong {
 td small {
   display: block;
   margin-top: 3px;
-  color: #8d8377;
+  color: var(--faint);
   font-family: "SFMono-Regular", Consolas, monospace;
   font-size: 11px;
 }
 
 .date-cell {
   gap: 6px;
-  color: #504942;
+  color: var(--muted);
 }
 
 .amount {
@@ -395,11 +515,11 @@ td small {
 }
 
 .positive {
-  color: #24714d;
+  color: var(--positive);
 }
 
 .negative {
-  color: #bd3f3a;
+  color: var(--danger);
 }
 
 .actions {
@@ -411,8 +531,8 @@ td small {
   width: 30px;
   height: 30px;
   border-radius: 7px;
-  background: #efe7dc;
-  color: #423b35;
+  background: var(--page-soft);
+  color: var(--text);
 }
 
 .empty-state {
@@ -425,8 +545,8 @@ td small {
   min-height: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  background: #1f211f;
-  color: #e8f1e5;
+  background: var(--terminal);
+  color: var(--terminal-text);
   overflow: hidden;
 }
 
@@ -494,6 +614,125 @@ td small {
   color: #8b9a88;
 }
 
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(12, 13, 12, 0.42);
+}
+
+.modal,
+.settings-modal {
+  width: min(620px, 92vw);
+  max-height: 86vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-strong);
+  color: var(--text);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
+
+.settings-modal {
+  width: min(480px, 92vw);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.modal-head h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.modal-head button {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--page-soft);
+  color: var(--text);
+}
+
+.entry-modal-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px;
+}
+
+.entry-modal-form label {
+  display: grid;
+  gap: 7px;
+}
+
+.entry-modal-form label span,
+.setting-row span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.entry-modal-form label.wide,
+.modal-actions {
+  grid-column: 1 / -1;
+}
+
+.entry-modal-form input {
+  height: 40px;
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--page-soft);
+  color: var(--text);
+  padding: 0 11px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px;
+}
+
+.setting-row div {
+  display: grid;
+  gap: 4px;
+}
+
+.theme-toggle {
+  min-width: 92px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text);
+  background: var(--page-soft);
+  border: 1px solid var(--border);
+}
+
+.theme-toggle.on {
+  color: #fff;
+  background: var(--accent);
+}
+
 @media (max-width: 1100px) {
   .app-shell {
     grid-template-columns: 240px minmax(0, 1fr);
@@ -505,9 +744,5 @@ td small {
 
   .command-panel {
     min-height: 360px;
-  }
-
-  .entry-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

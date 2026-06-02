@@ -4,10 +4,14 @@ import {
   CalendarDays,
   Download,
   HelpCircle,
+  Menu,
   Import,
+  Moon,
   Pencil,
   Plus,
   Search,
+  Settings,
+  Sun,
   Terminal,
   Trash2
 } from "lucide-react";
@@ -29,6 +33,7 @@ const fallbackApi = {
     return {
       version: 1,
       activeAccountId: "cash",
+      settings: { darkMode: false, sidebarCollapsed: false },
       accounts: [{ id: "cash", name: "Cash", startingBalance: 0, createdAt: now, entries: [] }]
     };
   },
@@ -177,6 +182,8 @@ export default function App() {
   const [command, setCommand] = useState("");
   const [log, setLog] = useState([{ type: "system", text: "Type help to see examples. Try: spent 12 lunch today food" }]);
   const [accountName, setAccountName] = useState("");
+  const [entryModalOpen, setEntryModalOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const commandRef = useRef(null);
 
   useEffect(() => {
@@ -197,6 +204,7 @@ export default function App() {
   );
 
   const entries = activeAccount?.entries ?? [];
+  const settings = data?.settings ?? { darkMode: false, sidebarCollapsed: false };
   const balance = (activeAccount?.startingBalance ?? 0) + entries.reduce((total, entry) => total + Number(entry.amount), 0);
   const spentInView = entries
     .filter((entry) => inView(entry.date, view))
@@ -260,6 +268,7 @@ export default function App() {
     addLog(`${editingId ? "Updated" : "Added"} ${cleanEntry.item} (${money(cleanEntry.amount)}).`);
     setForm(EMPTY_ENTRY);
     setEditingId(null);
+    setEntryModalOpen(false);
   }
 
   function editEntry(entry) {
@@ -271,6 +280,26 @@ export default function App() {
       category: entry.category,
       comment: entry.comment
     });
+    setEntryModalOpen(true);
+  }
+
+  function openNewEntryModal() {
+    setEditingId(null);
+    setForm(EMPTY_ENTRY);
+    setEntryModalOpen(true);
+  }
+
+  function closeEntryModal() {
+    setEditingId(null);
+    setForm(EMPTY_ENTRY);
+    setEntryModalOpen(false);
+  }
+
+  function updateSettings(nextSettings) {
+    setData((current) => ({
+      ...current,
+      settings: { ...(current.settings ?? {}), ...nextSettings }
+    }));
   }
 
   function removeEntry(id) {
@@ -454,24 +483,32 @@ export default function App() {
   }
 
   return (
-    <main className="app-shell">
+    <main className={`app-shell ${settings.darkMode ? "dark" : ""} ${settings.sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
       <aside className="sidebar">
         <div className="brand">
-          <Terminal size={24} />
-          <div>
+          <div className="app-icon-mini" aria-hidden="true">CA</div>
+          <div className="sidebar-label">
             <h1>CMDL Accounting</h1>
             <p>Personal ledger</p>
           </div>
+          <button
+            className="sidebar-toggle"
+            title={settings.sidebarCollapsed ? "Expand accounts menu" : "Collapse accounts menu"}
+            onClick={() => updateSettings({ sidebarCollapsed: !settings.sidebarCollapsed })}
+          >
+            <Menu size={18} />
+          </button>
         </div>
 
         <section className="accounts">
-          <div className="section-title">Accounts</div>
+          <div className="section-title sidebar-label">Accounts</div>
           <div className="account-list">
             {data.accounts.map((account) => (
               <button
                 className={account.id === activeAccount.id ? "account active" : "account"}
                 key={account.id}
                 onClick={() => setActiveAccountId(account.id)}
+                title={account.name}
               >
                 <span>{account.name}</span>
                 <strong>{money(account.startingBalance + account.entries.reduce((sum, entry) => sum + Number(entry.amount), 0))}</strong>
@@ -488,6 +525,11 @@ export default function App() {
             <Trash2 size={16} /> Delete selected
           </button>
         </section>
+
+        <button className="settings-button" onClick={() => setSettingsOpen(true)} title="Settings">
+          <Settings size={17} />
+          <span className="sidebar-label">Settings</span>
+        </button>
 
         <section className="import-export">
           <button onClick={importData}>
@@ -524,6 +566,9 @@ export default function App() {
         <div className="content-grid">
           <section className="ledger-panel">
             <div className="toolbar">
+              <button className="primary-action" onClick={openNewEntryModal}>
+                <Plus size={17} /> Add entry
+              </button>
               <div className="segmented">
                 {VIEW_OPTIONS.map((option) => (
                   <button className={view === option ? "selected" : ""} key={option} onClick={() => setView(option)}>
@@ -543,27 +588,6 @@ export default function App() {
                 <ArrowDownAZ size={18} />
               </button>
             </div>
-
-            <form className="entry-form" onSubmit={saveEntry}>
-              <input
-                value={form.amount}
-                onChange={(event) => setForm({ ...form, amount: event.target.value })}
-                placeholder="-12.50"
-                inputMode="decimal"
-              />
-              <input value={form.item} onChange={(event) => setForm({ ...form, item: event.target.value })} placeholder="Item or source" />
-              <input type="date" value={form.date} onChange={(event) => setForm({ ...form, date: event.target.value })} />
-              <input
-                value={form.category}
-                onChange={(event) => setForm({ ...form, category: event.target.value })}
-                placeholder="Category"
-              />
-              <input value={form.comment} onChange={(event) => setForm({ ...form, comment: event.target.value })} placeholder="Comment" />
-              <button type="submit">
-                {editingId ? <Pencil size={17} /> : <Plus size={17} />}
-                {editingId ? "Save" : "Add"}
-              </button>
-            </form>
 
             <div className="table-wrap">
               <table>
@@ -651,6 +675,83 @@ export default function App() {
           </aside>
         </div>
       </section>
+
+      {entryModalOpen && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={closeEntryModal}>
+          <section className="modal" role="dialog" aria-modal="true" aria-label={editingId ? "Edit entry" : "Add entry"} onMouseDown={(event) => event.stopPropagation()}>
+            <header className="modal-head">
+              <div>
+                <p className="eyebrow">{activeAccount.name}</p>
+                <h3>{editingId ? "Edit entry" : "Add entry"}</h3>
+              </div>
+              <button title="Close" onClick={closeEntryModal}>x</button>
+            </header>
+            <form className="entry-modal-form" onSubmit={saveEntry}>
+              <label>
+                <span>Amount</span>
+                <input
+                  autoFocus
+                  value={form.amount}
+                  onChange={(event) => setForm({ ...form, amount: event.target.value })}
+                  placeholder="-12.50"
+                  inputMode="decimal"
+                />
+              </label>
+              <label>
+                <span>Item or source</span>
+                <input value={form.item} onChange={(event) => setForm({ ...form, item: event.target.value })} placeholder="Coffee, paycheck, rent" />
+              </label>
+              <label>
+                <span>Date</span>
+                <input type="date" value={form.date} onChange={(event) => setForm({ ...form, date: event.target.value })} />
+              </label>
+              <label>
+                <span>Category</span>
+                <input value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} placeholder="food" />
+              </label>
+              <label className="wide">
+                <span>Comment</span>
+                <input value={form.comment} onChange={(event) => setForm({ ...form, comment: event.target.value })} placeholder="Optional note" />
+              </label>
+              <footer className="modal-actions">
+                <button type="button" className="secondary-action" onClick={closeEntryModal}>Cancel</button>
+                <button type="submit" className="primary-action">
+                  {editingId ? <Pencil size={17} /> : <Plus size={17} />}
+                  {editingId ? "Save entry" : "Create entry"}
+                </button>
+              </footer>
+            </form>
+          </section>
+        </div>
+      )}
+
+      {settingsOpen && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={() => setSettingsOpen(false)}>
+          <section className="settings-modal" role="dialog" aria-modal="true" aria-label="Settings" onMouseDown={(event) => event.stopPropagation()}>
+            <header className="modal-head">
+              <div>
+                <p className="eyebrow">Preferences</p>
+                <h3>Settings</h3>
+              </div>
+              <button title="Close" onClick={() => setSettingsOpen(false)}>x</button>
+            </header>
+            <div className="setting-row">
+              <div>
+                <strong>Dark mode</strong>
+                <span>Switch the app to a darker workspace.</span>
+              </div>
+              <button
+                className={`theme-toggle ${settings.darkMode ? "on" : ""}`}
+                onClick={() => updateSettings({ darkMode: !settings.darkMode })}
+                title="Toggle dark mode"
+              >
+                {settings.darkMode ? <Moon size={17} /> : <Sun size={17} />}
+                <span>{settings.darkMode ? "On" : "Off"}</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </main>
   );
 }
